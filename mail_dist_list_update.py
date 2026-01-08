@@ -9,8 +9,6 @@ This script reads an Excel file and extracts:
 
 The results are saved to a CSV file and can be synced with Microsoft 365 distribution lists.
 """
-
-from calendar import c
 import csv
 from collections import defaultdict
 import argparse

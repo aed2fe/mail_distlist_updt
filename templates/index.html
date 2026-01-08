@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindergarten Verteiler-Verwaltung</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: #4a5568;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        input[type="file"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        button:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .results {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .distlist-result {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .distlist-result h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .badge.success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge.warning {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .email-list {
+            margin-top: 10px;
+        }
+
+        .email-item {
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .email-add {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .email-remove {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .check-result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .check-result.member {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #9ae6b4;
+        }
+
+        .check-result.not-member {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #fc8181;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #742a2a;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Kindergarten Verteiler-Verwaltung</h1>
+            <p class="subtitle">Verwaltung der E-Mail-Verteilerlisten</p>
+        </header>
+
+        <div class="content">
+            <!-- Section 1: Excel Upload -->
+            <div class="section">
+                <h2>📋 Excel-Datei analysieren</h2>
+                <p style="margin-bottom: 15px; color: #718096;">
+                    Laden Sie eine Excel-Datei hoch, um zu sehen, welche Änderungen an den Verteilerlisten vorgenommen werden würden.
+                </p>
+
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="excelFile">Excel-Datei auswählen:</label>
+                        <input type="file" id="excelFile" accept=".xlsx,.xls" required>
+                    </div>
+                    <button type="submit">Analysieren</button>
+                </form>
+
+                <div id="uploadLoading" class="loading">
+                    <p>⏳ Datei wird analysiert...</p>
+                </div>
+
+                <div id="uploadResults" class="results"></div>
+            </div>
+
+            <!-- Section 2: Check Member -->
+            <div class="section">
+                <h2>🔍 E-Mail-Adresse prüfen</h2>
+                <p style="margin-bottom: 15px; color: #718096;">
+                    Prüfen Sie, ob eine E-Mail-Adresse in einer Verteilerliste vorhanden ist.
+                </p>
+
+                <form id="checkForm">
+                    <div class="form-group">
+                        <label for="distlist">Verteilerliste:</label>
+                        <select id="distlist" required>
+                            {% for distlist in distlists %}
+                            <option value="{{ distlist }}">{{ distlist }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-Mail-Adresse:</label>
+                        <input type="email" id="email" placeholder="beispiel@email.de" required>
+                    </div>
+
+                    <button type="submit">Prüfen</button>
+                </form>
+
+                <div id="checkLoading" class="loading">
+                    <p>⏳ Wird geprüft...</p>
+                </div>
+
+                <div id="checkResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle Excel upload
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('excelFile');
+            const loading = document.getElementById('uploadLoading');
+            const results = document.getElementById('uploadResults');
+
+            if (!fileInput.files[0]) {
+                alert('Bitte wählen Sie eine Datei aus');
+                return;
+            }
+
+            loading.classList.add('active');
+            results.classList.remove('active');
+            results.innerHTML = '';
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Fehler beim Analysieren');
+                }
+
+                displayUploadResults(data);
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Fehler: ${error.message}</div>`;
+                results.classList.add('active');
+            } finally {
+                loading.classList.remove('active');
+            }
+        });
+
+        // Handle member check
+        document.getElementById('checkForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const distlist = document.getElementById('distlist').value;
+            const email = document.getElementById('email').value;
+            const loading = document.getElementById('checkLoading');
+            const results = document.getElementById('checkResults');
+
+            loading.classList.add('active');
+            results.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/check-member', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ distlist, email })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Fehler beim Prüfen');
+                }
+
+                displayCheckResults(data);
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Fehler: ${error.message}</div>`;
+            } finally {
+                loading.classList.remove('active');
+            }
+        });
+
+        function displayUploadResults(data) {
+            const results = document.getElementById('uploadResults');
+            let html = '';
+
+            for (const [distlist, info] of Object.entries(data)) {
+                if (!info.found) {
+                    html += `
+                        <div class="distlist-result">
+                            <h3>${distlist} <span class="badge warning">Nicht gefunden</span></h3>
+                            <p>${info.error}</p>
+                        </div>
+                    `;
+                    continue;
+                }
+
+                const hasChanges = info.to_add.length > 0 || info.to_remove.length > 0;
+                const badge = hasChanges ?
+                    `<span class="badge warning">Änderungen erforderlich</span>` :
+                    `<span class="badge success">Synchron</span>`;
+
+                html += `
+                    <div class="distlist-result">
+                        <h3>${distlist} ${badge}</h3>
+                        <p>Aktuell: ${info.current_count} | Soll: ${info.desired_count} | Unverändert: ${info.unchanged}</p>
+                `;
+
+                if (info.to_add.length > 0) {
+                    html += `<div class="email-list"><strong>Hinzuzufügen (${info.to_add.length}):</strong>`;
+                    info.to_add.forEach(email => {
+                        html += `<div class="email-item email-add">+ ${email}</div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                if (info.to_remove.length > 0) {
+                    html += `<div class="email-list"><strong>Zu entfernen (${info.to_remove.length}):</strong>`;
+                    info.to_remove.forEach(email => {
+                        html += `<div class="email-item email-remove">- ${email}</div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                html += `</div>`;
+            }
+
+            results.innerHTML = html;
+            results.classList.add('active');
+        }
+
+        function displayCheckResults(data) {
+            const results = document.getElementById('checkResults');
+            const className = data.is_member ? 'member' : 'not-member';
+            const icon = data.is_member ? '✅' : '❌';
+            const text = data.is_member ?
+                `Die E-Mail-Adresse <strong>${data.email}</strong> ist in der Verteilerliste <strong>${data.distlist}</strong> enthalten.` :
+                `Die E-Mail-Adresse <strong>${data.email}</strong> ist NICHT in der Verteilerliste <strong>${data.distlist}</strong> enthalten.`;
+
+            results.innerHTML = `
+                <div class="check-result ${className}">
+                    ${icon} ${text}
+                    <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">
+                        Gesamtanzahl Mitglieder: ${data.total_members}
+                    </p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

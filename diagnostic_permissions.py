@@ -7,6 +7,8 @@ import json
 import sys
 from office365_api import Office365DistributionList
 
+CONFIG_FILE = f"{os.environ.get('HOME')}/.o365_config.json"
+
 def check_config():
     """Check if configuration file is properly set up."""
     print("="*60)
@@ -14,7 +16,7 @@ def check_config():
     print("="*60)
 
     try:
-        with open('o365_config.json', 'r') as f:
+        with open(CONFIG_FILE, 'r') as f:
             config = json.load(f)
 
         print("✓ Configuration file found")
@@ -41,7 +43,7 @@ def check_config():
         return True
 
     except FileNotFoundError:
-        print("✗ Configuration file 'o365_config.json' not found!")
+        print(f"✗ Configuration file '{CONFIG_FILE}' not found!")
         return False
     except json.JSONDecodeError:
         print("✗ Configuration file is not valid JSON!")

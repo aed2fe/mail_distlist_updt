@@ -97,6 +97,45 @@
     "serviceProvisioningErrors": []
   },
   {
+    "id": "cad682a0-5152-4413-bcd5-69ef0ad57802",
+    "deletedDateTime": null,
+    "classification": null,
+    "createdDateTime": "2022-02-06T23:31:29Z",
+    "creationOptions": [],
+    "description": "IT",
+    "displayName": "IT",
+    "expirationDateTime": null,
+    "groupTypes": [],
+    "isAssignableToRole": null,
+    "mail": "IT@pusteblume-feuerbach.de",
+    "mailEnabled": true,
+    "mailNickname": "IT",
+    "membershipRule": null,
+    "membershipRuleProcessingState": null,
+    "onPremisesDomainName": null,
+    "onPremisesLastSyncDateTime": null,
+    "onPremisesNetBiosName": null,
+    "onPremisesSamAccountName": null,
+    "onPremisesSecurityIdentifier": null,
+    "onPremisesSyncEnabled": null,
+    "preferredDataLocation": null,
+    "preferredLanguage": null,
+    "proxyAddresses": [
+      "SMTP:IT@pusteblume-feuerbach.de",
+      "smtp:IT@publu.onmicrosoft.com"
+    ],
+    "renewedDateTime": "2022-02-06T23:31:29Z",
+    "resourceBehaviorOptions": [],
+    "resourceProvisioningOptions": [],
+    "securityEnabled": false,
+    "securityIdentifier": "S-1-12-1-3403055776-1142116690-4016690620-41473290",
+    "theme": null,
+    "uniqueName": null,
+    "visibility": null,
+    "onPremisesProvisioningErrors": [],
+    "serviceProvisioningErrors": []
+  },
+  {
     "id": "32a96dad-3404-4955-968c-ab3143088849",
     "deletedDateTime": null,
     "classification": null,
@@ -289,19 +328,21 @@
     "serviceProvisioningErrors": []
   },
   {
-    "id": "cad682a0-5152-4413-bcd5-69ef0ad57802",
+    "id": "e1c9297e-7cc1-426e-8184-6046d4d6ec31",
     "deletedDateTime": null,
     "classification": null,
-    "createdDateTime": "2022-02-06T23:31:29Z",
+    "createdDateTime": "2020-07-30T10:35:42Z",
     "creationOptions": [],
-    "description": "IT",
-    "displayName": "IT",
+    "description": "Gruppe aller Pusteblume Mitarbeiter",
+    "displayName": "Mitarbeiter",
     "expirationDateTime": null,
-    "groupTypes": [],
+    "groupTypes": [
+      "Unified"
+    ],
     "isAssignableToRole": null,
-    "mail": "IT@pusteblume-feuerbach.de",
+    "mail": "mitarbeiter@pusteblume-feuerbach.de",
     "mailEnabled": true,
-    "mailNickname": "IT",
+    "mailNickname": "mitarbeiter",
     "membershipRule": null,
     "membershipRuleProcessingState": null,
     "onPremisesDomainName": null,
@@ -313,17 +354,20 @@
     "preferredDataLocation": null,
     "preferredLanguage": null,
     "proxyAddresses": [
-      "SMTP:IT@pusteblume-feuerbach.de",
-      "smtp:IT@publu.onmicrosoft.com"
+      "smtp:mitarbeiter@publu.onmicrosoft.com",
+      "SMTP:mitarbeiter@pusteblume-feuerbach.de",
+      "SPO:SPO_b1d1e971-bc7f-44d5-adc1-5b6f27578110@SPO_8bc5891d-dda8-4262-9c67-a944e57d8327"
     ],
-    "renewedDateTime": "2022-02-06T23:31:29Z",
+    "renewedDateTime": "2020-07-30T10:35:42Z",
     "resourceBehaviorOptions": [],
-    "resourceProvisioningOptions": [],
+    "resourceProvisioningOptions": [
+      "Team"
+    ],
     "securityEnabled": false,
-    "securityIdentifier": "S-1-12-1-3403055776-1142116690-4016690620-41473290",
+    "securityIdentifier": "S-1-12-1-3788056958-1114537153-1180730497-837605076",
     "theme": null,
     "uniqueName": null,
-    "visibility": null,
+    "visibility": "Private",
     "onPremisesProvisioningErrors": [],
     "serviceProvisioningErrors": []
   },
@@ -370,50 +414,6 @@
     "theme": null,
     "uniqueName": null,
     "visibility": "Public",
-    "onPremisesProvisioningErrors": [],
-    "serviceProvisioningErrors": []
-  },
-  {
-    "id": "252ef676-416c-4041-84d5-819de19e3865",
-    "deletedDateTime": null,
-    "classification": null,
-    "createdDateTime": "2020-07-29T15:22:18Z",
-    "creationOptions": [],
-    "description": "Vorstand Pusteblume",
-    "displayName": "Vorstand Pusteblume",
-    "expirationDateTime": null,
-    "groupTypes": [
-      "Unified"
-    ],
-    "isAssignableToRole": null,
-    "mail": "vorstand@pusteblume-feuerbach.de",
-    "mailEnabled": true,
-    "mailNickname": "vorstand",
-    "membershipRule": null,
-    "membershipRuleProcessingState": null,
-    "onPremisesDomainName": null,
-    "onPremisesLastSyncDateTime": null,
-    "onPremisesNetBiosName": null,
-    "onPremisesSamAccountName": null,
-    "onPremisesSecurityIdentifier": null,
-    "onPremisesSyncEnabled": null,
-    "preferredDataLocation": null,
-    "preferredLanguage": null,
-    "proxyAddresses": [
-      "SPO:SPO_dd3b40db-09d2-46ad-8a6a-e8234460446b@SPO_8bc5891d-dda8-4262-9c67-a944e57d8327",
-      "SMTP:vorstand@pusteblume-feuerbach.de",
-      "smtp:vorstand@publu.onmicrosoft.com"
-    ],
-    "renewedDateTime": "2020-07-29T15:22:18Z",
-    "resourceBehaviorOptions": [],
-    "resourceProvisioningOptions": [
-      "Team"
-    ],
-    "securityEnabled": false,
-    "securityIdentifier": "S-1-12-1-623834742-1078018412-2642531716-1698209505",
-    "theme": null,
-    "uniqueName": null,
-    "visibility": "Private",
     "onPremisesProvisioningErrors": [],
     "serviceProvisioningErrors": []
   },
@@ -468,21 +468,21 @@
     "serviceProvisioningErrors": []
   },
   {
-    "id": "e1c9297e-7cc1-426e-8184-6046d4d6ec31",
+    "id": "252ef676-416c-4041-84d5-819de19e3865",
     "deletedDateTime": null,
     "classification": null,
-    "createdDateTime": "2020-07-30T10:35:42Z",
+    "createdDateTime": "2020-07-29T15:22:18Z",
     "creationOptions": [],
-    "description": "Gruppe aller Pusteblume Mitarbeiter",
-    "displayName": "Mitarbeiter",
+    "description": "Vorstand Pusteblume",
+    "displayName": "Vorstand Pusteblume",
     "expirationDateTime": null,
     "groupTypes": [
       "Unified"
     ],
     "isAssignableToRole": null,
-    "mail": "mitarbeiter@pusteblume-feuerbach.de",
+    "mail": "vorstand@pusteblume-feuerbach.de",
     "mailEnabled": true,
-    "mailNickname": "mitarbeiter",
+    "mailNickname": "vorstand",
     "membershipRule": null,
     "membershipRuleProcessingState": null,
     "onPremisesDomainName": null,
@@ -494,17 +494,17 @@
     "preferredDataLocation": null,
     "preferredLanguage": null,
     "proxyAddresses": [
-      "smtp:mitarbeiter@publu.onmicrosoft.com",
-      "SMTP:mitarbeiter@pusteblume-feuerbach.de",
-      "SPO:SPO_b1d1e971-bc7f-44d5-adc1-5b6f27578110@SPO_8bc5891d-dda8-4262-9c67-a944e57d8327"
+      "SPO:SPO_dd3b40db-09d2-46ad-8a6a-e8234460446b@SPO_8bc5891d-dda8-4262-9c67-a944e57d8327",
+      "SMTP:vorstand@pusteblume-feuerbach.de",
+      "smtp:vorstand@publu.onmicrosoft.com"
     ],
-    "renewedDateTime": "2020-07-30T10:35:42Z",
+    "renewedDateTime": "2020-07-29T15:22:18Z",
     "resourceBehaviorOptions": [],
     "resourceProvisioningOptions": [
       "Team"
     ],
     "securityEnabled": false,
-    "securityIdentifier": "S-1-12-1-3788056958-1114537153-1180730497-837605076",
+    "securityIdentifier": "S-1-12-1-623834742-1078018412-2642531716-1698209505",
     "theme": null,
     "uniqueName": null,
     "visibility": "Private",

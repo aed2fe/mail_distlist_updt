@@ -10,6 +10,8 @@ import sys
 import os
 from typing import List, Dict, Optional
 
+CONFIG_FILE = f"{os.environ.get('HOME')}/.o365_config.json"
+
 try:
     import requests
 except ImportError:
@@ -28,7 +30,7 @@ except ImportError:
 class Office365DistributionList:
     """Interface for Microsoft 365 Distribution Lists via Graph API."""
 
-    def __init__(self, config_file='o365_config.json'):
+    def __init__(self, config_file=CONFIG_FILE):
         """
         Initialize the Office 365 API client.
 
